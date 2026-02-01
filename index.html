@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Япония в 1991–2017 годах</title>
+  <link rel="shortcut icon" href="img/ico.png" type="images/png">
+  <style>
+    :root{
+      --bg:#0f1b2b;
+      --card:#13243a;
+      --text:#eaf0f8;
+      --muted:#b7c3d6;
+      --gold:#d4af37;
+      --shadow:0 8px 22px rgba(0,0,0,.35);
+      --line: rgba(212,175,55,.35);
+    }
+    *{box-sizing:border-box}
+    body{
+      font-family:"Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      margin:0; padding:0;
+      background:url('./img/BG.png') no-repeat center/cover fixed;
+      background-color:var(--bg);
+      color:var(--text);
+    }
+    header{
+      background-color:var(--bg);
+      color:#fff;
+      padding:20px; text-align:center; margin-bottom:20px;
+      border-bottom:1px solid var(--line);
+    }
+    header img{ width:65px; margin-right:10px; vertical-align:middle; }
+    header h1{ display:inline-block; font-size:24px; margin:0; }
+
+    .container{
+      padding:20px; max-width:900px; margin:0 auto;
+      background:var(--card); border-radius:10px; box-shadow:var(--shadow);
+      animation:slideIn 1s ease-in-out;
+      border:1px solid rgba(255,255,255,.06);
+      backdrop-filter: blur(6px);
+    }
+    p{ font-size:18px; color:var(--text); }
+    h2{ color:#fff; margin-top:20px; font-size:25px; position:relative; }
+    h2::after{
+      content:""; display:block; height:3px; width:84px; margin-top:8px;
+      background:linear-gradient(90deg, transparent, var(--gold), transparent);
+      border-radius:999px;
+    }
+
+    .image-container{ text-align:center; margin:20px 0; }
+    .image-container img{
+      max-width:100%; height:auto; border-radius:10px;
+      transition:transform .3s ease, box-shadow .3s ease;
+      box-shadow:0 6px 16px rgba(0,0,0,.35);
+      border:1px solid rgba(255,255,255,.08);
+    }
+    .image-container img:hover{ transform:scale(1.04); box-shadow:0 14px 28px rgba(0,0,0,.45); }
+    .caption{ margin-top:10px; font-size:14px; color:var(--muted); }
+
+    .fade-in{ animation:fadeIn 2s ease-in-out; }
+    @keyframes fadeIn{ from{opacity:0} to{opacity:1} }
+    @keyframes slideIn{ from{ transform:translateY(50px); opacity:0 } to{ transform:translateY(0); opacity:1 } }
+
+    /* ===== Выделение целого предложения (hover-подсказка) ===== */
+    .mark{
+      position:relative;
+      display:inline;
+      padding:0 .2em;
+      border-radius:8px;
+      cursor:help;
+      background:rgba(212,175,55,.08);
+      box-shadow: inset 0 0 0 1px rgba(212,175,55,.22);
+      transition:filter .15s ease, background .15s ease, box-shadow .15s ease;
+    }
+    .mark:hover{
+      filter:brightness(1.08);
+      background:rgba(212,175,55,.12);
+      box-shadow: inset 0 0 0 1px rgba(212,175,55,.35);
+    }
+
+    /* Popover */
+    .term-popover{
+      position:fixed;
+      z-index:9999;
+      width:min(380px, calc(100vw - 28px));
+      background:rgba(10,18,30,.92);
+      border:1px solid rgba(212,175,55,.45);
+      box-shadow:0 18px 50px rgba(0,0,0,.55);
+      border-radius:12px;
+      padding:12px 12px 10px;
+      backdrop-filter: blur(10px);
+      display:none;
+      transform: translateY(6px);
+      opacity:0;
+      transition:opacity .14s ease, transform .14s ease;
+    }
+    .term-popover.show{
+      display:block;
+      opacity:1;
+      transform: translateY(0);
+    }
+    .term-popover .t-title{
+      font-weight:800;
+      color:#fff;
+      font-size:15px;
+      margin:0 0 6px 0;
+      letter-spacing:.2px;
+      display:flex;
+      align-items:center;
+      gap:8px;
+    }
+    .term-popover .t-badge{
+      font-size:12px;
+      color:var(--gold);
+      border:1px solid rgba(212,175,55,.35);
+      padding:2px 8px;
+      border-radius:999px;
+      background:rgba(212,175,55,.08);
+      white-space:nowrap;
+    }
+    .term-popover .t-desc{
+      margin:0;
+      font-size:14px;
+      line-height:1.35;
+      color:rgba(234,240,248,.92);
+    }
+    .term-popover .t-hint{
+      margin-top:8px;
+      font-size:12px;
+      color:rgba(183,195,214,.9);
+      border-top:1px solid rgba(255,255,255,.08);
+      padding-top:8px;
+    }
+
+    /* ===== Мини-таймлайн ===== */
+    .mini-timeline{
+      margin-top:16px;
+      border:1px solid rgba(255,255,255,.08);
+      border-radius:12px;
+      padding:14px;
+      background:rgba(15,27,43,.35);
+      box-shadow:0 10px 26px rgba(0,0,0,.25);
+    }
+    .mini-timeline .tl-row{
+      display:grid;
+      grid-template-columns: 100px 14px 1fr;
+      gap:12px;
+      align-items:start;
+      padding:8px 0;
+    }
+    .mini-timeline .tl-row + .tl-row{
+      border-top:1px solid rgba(255,255,255,.06);
+    }
+    .mini-timeline .tl-year{
+      font-weight:800;
+      color:#fff;
+      font-size:14px;
+      letter-spacing:.3px;
+      opacity:.95;
+    }
+    .mini-timeline .tl-dot{
+      width:10px; height:10px;
+      border-radius:999px;
+      margin-top:3px;
+      background:var(--gold);
+      box-shadow:0 0 0 4px rgba(212,175,55,.14);
+      position:relative;
+    }
+    .mini-timeline .tl-dot::after{
+      content:"";
+      position:absolute;
+      left:50%;
+      top:12px;
+      transform:translateX(-50%);
+      width:2px;
+      height:calc(100% + 12px);
+      background:linear-gradient(to bottom, rgba(212,175,55,.55), rgba(212,175,55,0));
+      opacity:.7;
+    }
+    .mini-timeline .tl-row:last-child .tl-dot::after{ display:none; }
+    .mini-timeline .tl-text{
+      color:rgba(234,240,248,.92);
+      font-size:14px;
+      line-height:1.35;
+    }
+    .mini-timeline .tl-text strong{ color:#fff; }
+    .mini-timeline .tl-note{
+      margin-top:10px;
+      font-size:12px;
+      color:rgba(183,195,214,.9);
+      border-top:1px solid rgba(255,255,255,.08);
+      padding-top:10px;
+    }
+
+    /* ===== Таблица ===== */
+    .table-wrap{
+      margin-top:14px;
+      border:1px solid rgba(255,255,255,.08);
+      border-radius:12px;
+      overflow:hidden;
+      background:rgba(15,27,43,.28);
+      box-shadow:0 10px 26px rgba(0,0,0,.22);
+    }
+    table{
+      width:100%;
+      border-collapse:collapse;
+      font-size:14px;
+    }
+    thead th{
+      text-align:left;
+      padding:12px 12px;
+      background:rgba(212,175,55,.10);
+      border-bottom:1px solid rgba(255,255,255,.08);
+      color:#fff;
+      font-weight:800;
+    }
+    tbody td{
+      padding:10px 12px;
+      border-bottom:1px solid rgba(255,255,255,.06);
+      color:rgba(234,240,248,.92);
+      vertical-align:top;
+    }
+    tbody tr:last-child td{ border-bottom:none; }
+    .td-muted{ color:rgba(183,195,214,.95); }
+
+    /* ===== Термины ===== */
+    .terms{
+      margin-top:14px;
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap:12px;
+    }
+    .term-card{
+      border:1px solid rgba(255,255,255,.08);
+      border-radius:12px;
+      padding:12px;
+      background:rgba(15,27,43,.28);
+      box-shadow:0 10px 26px rgba(0,0,0,.20);
+    }
+    .term-card h3{
+      margin:0 0 6px 0;
+      font-size:15px;
+      color:#fff;
+    }
+    .term-card p{
+      margin:0;
+      font-size:14px;
+      color:rgba(234,240,248,.92);
+      line-height:1.35;
+    }
+
+    footer{
+      position:relative;
+      padding:14px 14px;
+      background-color:var(--bg);
+      color:#fff;
+      margin-top:20px;
+      border-top:1px solid var(--line);
+    }
+    .footer-inner{
+      max-width:900px;
+      margin:0 auto;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      gap:12px;
+    }
+    .footer-text{
+      text-align:center;
+      font-size:14px;
+      color:rgba(234,240,248,.92);
+    }
+
+    @media (max-width: 740px){
+      p{ font-size:17px; }
+      .mini-timeline .tl-row{ grid-template-columns: 92px 14px 1fr; }
+      .terms{ grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <img src="./img/LOGO.png" alt="Логотип" title="Логотип">
+    <h1>3.4 Япония в 1991-2017 годах</h1>
+  </header>
+
+  <div class="container">
+
+    <section>
+      <h2>Политическое развитие в 1990-е</h2>
+      <p>
+        В 1990-е годы в политической жизни Японии
+        <span class="mark" data-title="Ключевой тренд" data-desc="В 1990-е усилилось влияние либерально-демократической партии (ЛДП), которая удерживала лидерство в конце XX века.">
+          восстанавливается влияние ЛДП.
+        </span>
+        Это стало важным фактором политической устойчивости, несмотря на частую смену кабинетов.
+      </p>
+
+      <p>
+        В 1990 году к власти пришёл Тосики Кайфу, которому удалось повысить международный авторитет страны.
+        Во время аннексии Кувейта Ираком (1990) Япония оказала значительную финансовую поддержку международному военному контингенту,
+        в том числе Египту, Иордании и Турции.
+        <span class="mark" data-title="Термин" data-desc="Воинский контингент — совокупность воинских частей и техники, организованных для выполнения определённой задачи.">
+          (что такое «воинский контингент»?)
+        </span>
+      </p>
+
+      <p>
+        Контрольный вопрос:
+        <span class="mark" data-title="Вопрос для самопроверки" data-desc="Когда Япония по объёму ВВП вышла на второе место в мире после США? Запиши ответ и будь готов(а) объяснить, почему это стало возможно.">
+          когда Япония по объёму ВВП заняла 2-е место в мире после США?
+        </span>
+      </p>
+
+      <div class="image-container fade-in">
+        <img src="./img/K1.png" alt="Япония: политическое развитие" title="Япония: политическое развитие">
+        <div class="caption">Политическая жизнь: лидерство ЛДП и поиск устойчивой модели управления</div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Экономика: «экспорт капитала» и испытание кризисом</h2>
+      <p>
+        С 1990-х годов уменьшается доля государственного сектора и слабеет влияние государства на промышленность.
+        В этот период основную долю экспорта Японии составляет
+        <span class="mark" data-title="Ключевое понятие" data-desc="Вывоз капитала — размещение инвестиций за рубежом: покупка активов, создание предприятий, финансовые вложения.">
+          вывоз капитала за границу.
+        </span>
+      </p>
+
+      <p>
+        По производительности труда Япония опередила страны Западной Европы и сравнялась с США.
+        В 1990-е годы на долю Японии приходилось около 90% мировой видеоаппаратуры и до 2/3 промышленных роботов.
+      </p>
+
+      <p>
+        Однако зависимость от внешнего рынка обернулась трудностями во время
+        <span class="mark" data-title="1997–1998" data-desc="«Азиатский кризис» 1997–1998 годов показал уязвимость экономик, зависящих от внешних рынков и финансовых потоков.">
+          «Азиатского кризиса» 1997–1998 годов.
+        </span>
+        Несмотря на это, экономика Японии продемонстрировала гибкость и живучесть.
+      </p>
+
+      <div class="image-container fade-in">
+        <img src="./img/K2.png" alt="Экономика Японии в 1990-е" title="Экономика Японии в 1990-е">
+        <div class="caption">Экономика: высокие технологии, капитал за рубежом и испытание кризисом (1997–1998)</div>
+      </div>
+
+      <div class="table-wrap" aria-label="Экономические акценты Японии">
+        <table>
+          <thead>
+            <tr>
+              <th>Что происходит</th>
+              <th>Факт</th>
+              <th>Почему важно</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Роль государства</td>
+              <td class="td-muted">Снижается доля госсектора</td>
+              <td>Больше пространства для частного бизнеса и конкуренции</td>
+            </tr>
+            <tr>
+              <td>Экспорт</td>
+              <td class="td-muted">Вывоз капитала за рубеж</td>
+              <td>Зависимость от мировых рынков и финансовых циклов</td>
+            </tr>
+            <tr>
+              <td>Кризис</td>
+              <td class="td-muted">Азиатский кризис 1997–1998</td>
+              <td>Проверка устойчивости экономической модели</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section>
+      <h2>Внутренняя политика: реформы и борьба с экстремизмом</h2>
+      <p>
+        В 1990-е годы деятельность правительства характеризуется нестабильностью: сменялись коалиционные кабинеты.
+        В январе 1996 года ЛДП удалось сформировать однопартийное правительство во главе с Рютаро Хасимото.
+      </p>
+
+      <p>
+        Хасимото объявил о «шести реформах»:
+        1) налоговая политика; 2) образование; 3) социальное обеспечение;
+        4) ограничение государственного управления в экономике;
+        5) <span class="mark" data-title="Термин" data-desc="Децентрализация — передача полномочий и обязанностей по принятию решений из центра в другие органы и организации.">децентрализация</span>
+        административного управления;
+        6) выделение промышленным компаниям земельных участков.
+      </p>
+
+      <p>
+        Он также применял «евроазиатскую» концепцию во внешней политике и прославился жёсткими мерами
+        по ограничению деятельности секты «Аум Синрикё», совершившей ряд террористических актов.
+        <span class="mark" data-title="Термин" data-desc="Секта — замкнутая группа людей/организация, объединённая фанатичными или экстремистскими взглядами, отколовшаяся от основного религиозного течения.">
+          (что такое секта?)
+        </span>
+      </p>
+
+      <div class="image-container fade-in">
+        <img src="./img/K3.png" alt="Внутренняя политика Японии" title="Внутренняя политика Японии">
+        <div class="caption">Политика: реформы, нестабильность кабинетов и меры против экстремизма</div>
+      </div>
+
+      <p>
+        В 2000 году после смерти премьер-министра Кейдзо Обути эту должность занял Ёсиро Мори.
+        В 2001 году премьер-министром становится Дзюнъитиро Коидзуми — энергичный политик с высоким авторитетом.
+      </p>
+
+      <p>
+        Коидзуми выступал сторонником пересмотра статьи Конституции, по которой Японии запрещалось иметь собственные вооружённые силы.
+        С 2012 года во главе правительства находится лидер ЛДП Синдзо Абэ.
+        <span class="mark" data-title="Обобщение" data-desc="В целом в политике сохраняется лидерство ЛДП, но политические кризисы и перестройки партий — часть перехода к постиндустриальному обществу.">
+          Политические кризисы и «перестройка партий» — не только японская особенность.
+        </span>
+      </p>
+    </section>
+
+    <section>
+      <h2>Япония в XXI веке: экономика и природные вызовы</h2>
+      <p>
+        В начале XXI века Япония остаётся страной со стабильно развивающейся экономикой
+        и экспортирует продукцию на сумму более 400 млрд долларов.
+        По объёму ВВП Япония занимает третье место в мире после США и Китая.
+      </p>
+
+      <p>
+        Особенность страны — островное положение и высокая зависимость от сил природы:
+        цунами, тайфуны, землетрясения.
+        <span class="mark" data-title="Идея" data-desc="Невозможно полностью «подчинить природу», но можно снижать ущерб: технологии, стандарты строительства, системы предупреждения.">
+          Культура производства направлена на уменьшение вреда от природных рисков.
+        </span>
+      </p>
+
+      <p>
+        Огромный ущерб нанесло землетрясение на острове Хонсю в марте 2011 года:
+        погибли тысячи людей, сотни тысяч остались без крова; пострадали АЭС и произошёл выброс радиоактивных веществ.
+      </p>
+
+      <div class="image-container fade-in">
+        <img src="./img/K4.png" alt="Природные катастрофы и вызовы" title="Природные катастрофы и вызовы">
+        <div class="caption">Вызовы XXI века: природные катастрофы и их последствия (особенно 2011 год)</div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Внешняя политика: США, Китай и региональные противоречия</h2>
+      <p>
+        Во внешней политике важнейшее место занимают отношения с США:
+        после Второй мировой войны Япония является близким торговым и стратегическим партнёром США в регионе.
+      </p>
+
+      <p>
+        Отношения с Китаем сложные. Резкое ухудшение произошло в 2005 году,
+        когда правительство Дз. Коидзуми впервые открыто поддержало США в вопросе по острову Тайвань.
+      </p>
+
+      <p>
+        Расхождения между Японией и Китаем существуют и по вопросу Северной Кореи,
+        который беспокоит мировую общественность и
+        <span class="mark" data-title="2017 год" data-desc="К 2017 году напряжённость вокруг КНДР усилилась, что сделало региональную безопасность одной из ключевых тем.">
+          обострился в 2017 году.
+        </span>
+      </p>
+
+      <div class="image-container fade-in">
+        <img src="./img/K5.png" alt="Внешняя политика Японии" title="Внешняя политика Японии">
+        <div class="caption">Внешняя политика: союз с США, сложные отношения с Китаем и региональная безопасность</div>
+      </div>
+
+      <div class="table-wrap" aria-label="Ориентиры внешней политики Японии">
+        <table>
+          <thead>
+            <tr>
+              <th>Направление</th>
+              <th>Опора</th>
+              <th>Смысл</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>США</td>
+              <td class="td-muted">Стратегическое партнёрство</td>
+              <td>Безопасность и экономика в регионе</td>
+            </tr>
+            <tr>
+              <td>Китай</td>
+              <td class="td-muted">Противоречия (особенно с 2005)</td>
+              <td>Баланс интересов в Восточной Азии</td>
+            </tr>
+            <tr>
+              <td>КНДР</td>
+              <td class="td-muted">Рост напряжённости (2017)</td>
+              <td>Фактор региональной нестабильности</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section>
+      <h2>Пояснение терминов</h2>
+      <div class="terms" aria-label="Термины по теме">
+        <div class="term-card">
+          <h3>ЛДП</h3>
+          <p>Либерально-демократическая партия — ведущая политическая сила Японии, сохранившая лидерство в конце XX — начале XXI века.</p>
+        </div>
+        <div class="term-card">
+          <h3>Децентрализация</h3>
+          <p>Передача полномочий и обязанностей по принятию решений из центра в другие органы и организации.</p>
+        </div>
+        <div class="term-card">
+          <h3>Секта</h3>
+          <p>Замкнутая группа/организация с фанатичными или экстремистскими взглядами, отделившаяся от основного религиозного течения.</p>
+        </div>
+        <div class="term-card">
+          <h3>Воинский контингент</h3>
+          <p>Совокупность воинских частей и техники, организованных для выполнения определённой боевой задачи.</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Таймлайн</h2>
+
+      <div class="mini-timeline" aria-label="Мини-таймлайн ключевых дат Японии 1990–2017">
+        <div class="tl-row">
+          <div class="tl-year">1990</div>
+          <div class="tl-dot" aria-hidden="true"></div>
+          <div class="tl-text"><strong>Тосики Кайфу:</strong> повышение международного авторитета; финансовая поддержка коалиции во время кризиса вокруг Кувейта.</div>
+        </div>
+        <div class="tl-row">
+          <div class="tl-year">Янв. 1996</div>
+          <div class="tl-dot" aria-hidden="true"></div>
+          <div class="tl-text"><strong>Р. Хасимото:</strong> ЛДП формирует однопартийное правительство; курс «шести реформ».</div>
+        </div>
+        <div class="tl-row">
+          <div class="tl-year">1997–1998</div>
+          <div class="tl-dot" aria-hidden="true"></div>
+          <div class="tl-text"><strong>Азиатский кризис:</strong> экономические трудности из-за зависимости от внешних рынков, но система показала устойчивость.</div>
+        </div>
+        <div class="tl-row">
+          <div class="tl-year">2000</div>
+          <div class="tl-dot" aria-hidden="true"></div>
+          <div class="tl-text"><strong>Ё. Мори:</strong> после смерти К. Обути занимает пост премьер-министра.</div>
+        </div>
+        <div class="tl-row">
+          <div class="tl-year">2001</div>
+          <div class="tl-dot" aria-hidden="true"></div>
+          <div class="tl-text"><strong>Дз. Коидзуми:</strong> курс на реформы и обсуждение пересмотра статьи Конституции о вооружённых силах.</div>
+        </div>
+        <div class="tl-row">
+          <div class="tl-year">2005</div>
+          <div class="tl-dot" aria-hidden="true"></div>
+          <div class="tl-text"><strong>Китай:</strong> ухудшение отношений на фоне тайваньского вопроса.</div>
+        </div>
+        <div class="tl-row">
+          <div class="tl-year">Март 2011</div>
+          <div class="tl-dot" aria-hidden="true"></div>
+          <div class="tl-text"><strong>Хонсю:</strong> разрушительное землетрясение; человеческие потери, разрушения, проблемы на АЭС и радиационные выбросы.</div>
+        </div>
+        <div class="tl-row">
+          <div class="tl-year">2012</div>
+          <div class="tl-dot" aria-hidden="true"></div>
+          <div class="tl-text"><strong>Синдзо Абэ:</strong> лидер ЛДП возглавляет правительство.</div>
+        </div>
+        <div class="tl-row">
+          <div class="tl-year">2017</div>
+          <div class="tl-dot" aria-hidden="true"></div>
+          <div class="tl-text"><strong>Безопасность:</strong> обострение проблем вокруг Северной Кореи и рост тревожности в регионе.</div>
+        </div>
+
+        <div class="tl-note">
+          Подсказка: выделенные фразы — это контрольные точки для теста.
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- Popover -->
+  <div class="term-popover" id="termPopover" role="dialog" aria-hidden="true">
+    <div class="t-title">
+      <span id="tpTitle">Важно</span>
+      <span class="t-badge" id="tpBadge">Ключевой факт</span>
+    </div>
+    <p class="t-desc" id="tpDesc"></p>
+    <div class="t-hint" id="tpHint">Наведи на выделенное предложение — появится подсказка. На телефоне: тап.</div>
+  </div>
+
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-text">
+        &copy; 2026 Leader IT · Всемирная история · Япония (1991–2017)
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function(){
+      const pop = document.getElementById('termPopover');
+      const tpTitle = document.getElementById('tpTitle');
+      const tpDesc  = document.getElementById('tpDesc');
+      const tpBadge = document.getElementById('tpBadge');
+
+      const DEFAULT_DESC = "Это ключевой факт: запомните формулировку и (если есть) дату — они часто используются в проверочных работах.";
+
+      let hideTimer = null;
+      let lockedByTap = false;
+
+      function clamp(v, min, max){ return Math.max(min, Math.min(max, v)); }
+
+      function placePopoverNear(el){
+        const r = el.getBoundingClientRect();
+        const pad = 10;
+        const desiredX = r.left + Math.min(r.width, 120) + 10;
+        const desiredY = r.top + r.height + 10;
+        pop.style.left = clamp(desiredX, pad, window.innerWidth - pop.offsetWidth - pad) + 'px';
+        pop.style.top  = clamp(desiredY, pad, window.innerHeight - pop.offsetHeight - pad) + 'px';
+      }
+
+      function showFor(el){
+        if (!el) return;
+        tpTitle.textContent = el.getAttribute('data-title') || "Важно";
+        tpBadge.textContent = "Ключевой факт";
+        tpDesc.textContent  = el.getAttribute('data-desc') || DEFAULT_DESC;
+        pop.style.display = 'block';
+        placePopoverNear(el);
+        pop.classList.add('show');
+        pop.setAttribute('aria-hidden', 'false');
+      }
+
+      function hide(){
+        pop.classList.remove('show');
+        pop.setAttribute('aria-hidden', 'true');
+        setTimeout(() => {
+          if (!pop.classList.contains('show')) pop.style.display = 'none';
+        }, 140);
+      }
+
+      function scheduleHide(){
+        clearTimeout(hideTimer);
+        hideTimer = setTimeout(() => {
+          if (!lockedByTap) hide();
+        }, 120);
+      }
+
+      document.querySelectorAll('.mark').forEach(el => {
+        el.addEventListener('mouseenter', () => {
+          lockedByTap = false;
+          clearTimeout(hideTimer);
+          showFor(el);
+        });
+        el.addEventListener('mouseleave', () => scheduleHide());
+      });
+
+      pop.addEventListener('mouseenter', () => clearTimeout(hideTimer));
+      pop.addEventListener('mouseleave', () => scheduleHide());
+
+      document.addEventListener('touchstart', (e) => {
+        const t = e.target.closest && e.target.closest('.mark');
+        if (t){
+          if (pop.classList.contains('show')) {
+            lockedByTap = false;
+            hide();
+          } else {
+            lockedByTap = true;
+            showFor(t);
+          }
+        } else {
+          lockedByTap = false;
+          hide();
+        }
+      }, {passive:true});
+
+      window.addEventListener('scroll', () => { lockedByTap = false; hide(); }, {passive:true});
+      window.addEventListener('resize', () => { lockedByTap = false; hide(); });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape'){ lockedByTap = false; hide(); }
+      });
+    })();
+  </script>
+</body>
+</html>
